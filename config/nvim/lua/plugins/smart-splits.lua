@@ -1,5 +1,6 @@
 return {
 	"mrjones2014/smart-splits.nvim",
+	version = "v2.*",
 	lazy = false,
 	opts = {
 		multiplexer_itegration = "wezterm",

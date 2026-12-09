@@ -75,7 +75,7 @@ input {
 // Find more information on the wiki:
 // https://yalter.github.io/niri/Configuration:-Outputs
 // Remember to uncomment the node by removing "/-"!
-output "DP-3" {
+output "DP-1" {
     // Uncomment this line to disable this output.
     // off
 
@@ -142,13 +142,13 @@ output "HDMI-A-1" {
 }
 
 workspace "one" {
-  open-on-output "DP-3"
+  open-on-output "DP-1"
 }
 workspace "two" {
-  open-on-output "DP-3"
+  open-on-output "DP-1"
 }
 workspace "three" {
-  open-on-output "DP-3"
+  open-on-output "DP-1"
 }
 workspace "four" {
   open-on-output "HDMI-A-1"

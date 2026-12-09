@@ -7,6 +7,13 @@ enabled = true
 auto_hide = false
 reserve_space = true
 layer = "top"
+left = ["workspaces"]
+center = ["clock"]
+right = ["clock", "tray", "battery", "volume"]
+margin_ends = 0
+radius = 0
+shadow = false
+
 [bar.secondary.monitor.DP-1]
 enabled = false
 
@@ -17,6 +24,12 @@ auto_hide = true
 reserve_space = false
 # smart_auto_hide = true
 show_on_workspace_switch = false
+left = ["workspaces"]
+center = ["clock"]
+right = ["tray", "battery", "volume"]
+margin_ends = 0
+radius = 0
+
 [bar.main.monitor.DP-1]
 enabled = true
 reserve_space = false
@@ -39,17 +52,22 @@ format = "{:%H:%M}"
 [idle]
 behavior_order = ["lock", "screen-off", "lock-and-suspend"]
 
-[idle.behavior.screen-off]
-action = "command"
-command = "jay randr output DP-1 disable; jay randr output HDMI-A-1 disable"
-enabled = true
-resume_command = "jay randr output DP-1 enable; jay randr output HDMI-A-1 enable"
-timeout = 300.0
+# [idle.behavior.screen-off]
+# action = "command"
+# command = "jay randr output DP-1 disable; jay randr output HDMI-A-1 disable"
+# enabled = true
+# resume_command = "jay randr output DP-1 enable; jay randr output HDMI-A-1 enable"
+# timeout = 300.0
 
 [idle.behavior.lock]
 action = "lock"
 enabled = true
 timeout = 600.0
+
+[idle.behavior.screen-off]
+timeout = 660
+action = "screen_off" # turns monitors off, and back on when you return
+enabled = false       # explicitly disabled in the default config
 
 [idle.behavior.lock-and-suspend]
 action = "suspend"
@@ -59,3 +77,46 @@ timeout = 900.0
 
 [widget.clock]
 format = "{:%I:%M %p %a %e %b}"
+
+[widget.tray]
+drawer = false
+
+[brightness]
+enable_ddcutil = true
+
+[shell.launcher]
+compact = true
+
+[shell.screenshot]
+save_to_file = false
+copy_to_clipboard = false
+
+[theme.templates.user.luciole]
+input_path = "/usr/share/luciole/templates/colors.toml" # <prefix>/share/... for local builds
+output_path = "$XDG_CONFIG_HOME/luciole/colors.toml"
+
+[system.monitor]
+enabled = false
+cpu_poll_seconds = 0
+gpu_poll_seconds = 0
+
+[keybinds]
+up = ["up", "ctrl+p"]
+down = ["down", "ctrl+n"]
+
+[wallpaper]
+directory = ""
+per_monitor_directories = true
+
+[wallpaper.monitor.DP-1]
+enabled = true
+directory = "~/Downloads/AI Dystopia Wallpapers/AI Dystopia Wallpapers/16-9/"
+
+[wallpaper.monitor.HDMI-A-1]
+enabled = true
+directory = "~/Downloads/AI Dystopia Wallpapers/AI Dystopia Wallpapers/16-9/"
+
+[wallpaper.automation]
+enabled = true
+interval_seconds = 1800
+order = "random"

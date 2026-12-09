@@ -7,7 +7,7 @@ return {
 	},
 	-- build = "cargo build --release",
 	build = function()
-		require("blink.cmp").build():wait(60000)
+		require("blink.cmp").build():wait(120000)
 	end,
 	-- version = "1.*",
 	-- enabled = false,

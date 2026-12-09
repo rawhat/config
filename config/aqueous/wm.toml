@@ -10,6 +10,11 @@
 # -----------------------------------------------------------------------------
 # Output management
 # -----------------------------------------------------------------------------
+# Legacy-compatible fallback: physical display settings in outputs.toml are
+# checked first, and values omitted there continue to come from this section.
+# New configurations should place [display], physical [[output]] fields, and
+# display profiles in ~/.config/aqueous/outputs.toml. Per-output `layout`
+# mappings remain valid here and in layout.toml.
 [display]
 # Apply [[output]] display fields when Aqueous starts and when this file reloads.
 apply_on_start = true
@@ -24,6 +29,9 @@ fallback_profile = ""
 # selected directly by each [[output]] block.
 identify_by = "edid"
 rollback_seconds = 0
+
+[decoration]
+corner_radius = 0
 
 # Repeat [[output]] for each monitor. `name` accepts connector-name globs.
 # `edid` may be used instead of name and has the form `sha256:<hex digest>` of
@@ -44,28 +52,13 @@ rollback_seconds = 0
 # transform = "normal"
 # position = [0, 0]
 # adaptive_sync = true
-# hdr = true # fixed HDR10 profile: 10-bit BT.2020 with PQ; capable DRM outputs only
+# hdr = true # HDR10 profile: 10-bit BT.2020 with PQ; capable DRM outputs only
+# hdr_level = "auto" # mastering peak preset: 100, 400, 1000 cd/m², or "auto" from EDID (default 1000)
+# sdr_white_level = 200 # SDR diffuse white on the HDR output in cd/m² (80–1000, default 200)
+# auto_hdr = false # expand SDR highlights toward the HDR peak (fullscreen windows by default; hdr_expand rule overrides)
+# auto_hdr_boost = 0.5 # Auto HDR expansion strength, 0.0–1.0
 # primary = true
 # layout = "scrolling" # optional default WM layout for this output
-
-[[output]]
-name = "DP-3"
-enabled = true
-mode = "2560x1440@359.957"
-scale = 1.0
-transform = "normal"
-position = [1920, 0]
-adaptive_sync = true
-primary = true
-
-[[output]]
-name = "HDMI-A-1"
-enabled = true
-mode = "1920x1080@100"
-scale = 1.0
-transform = "normal"
-position = [0, 0]
-adaptive_sync = true
 
 # Layout-only output matching additionally accepts make/model/serial metadata.
 # These metadata fields do not configure the physical display mode.
@@ -102,13 +95,14 @@ adaptive_sync = true
 # Optional sidecar selectors. Leave these commented to use normal XDG
 # discovery. Relative layout paths resolve next to wm.toml; ~ is expanded.
 #
-# [layout]
-# path = "~/.config/aqueous/layout.toml"
+[layout]
+path = "~/.config/aqueous/layout.toml"
 # force_ssd = false
 #
-# [input]
-# path = "~/.config/aqueous/input.toml"
+[input]
+path = "~/.config/aqueous/input.toml"
 # focus_follows_mouse = false
+# focus_new_windows = false
 # pointer_acceleration = false
 # pointer_acceleration_factor = 0.0
 # repeat_rate = 40       # characters per second; 0 disables repeat
@@ -153,24 +147,29 @@ adaptive_sync = true
 
 # Reserve additional fixed space after layer-shell exclusive zones are applied.
 [struts]
-top = 32   # Noctalia bar height; adjust to match your bar
+top = 0    # Noctalia bar height; adjust to match your bar
 bottom = 0
 left = 0
 right = 0
 
 # -----------------------------------------------------------------------------
 # Backdrop blur (available in the default Vulkan-effects build). Applied behind
-# window content with per-window masks controlled by rules.
+# window and layer-shell content with masks controlled by rules.toml.
 # -----------------------------------------------------------------------------
-# [blur]
-# enabled = true # set true to enable compositor backdrop blur
-# radius = 10    # blur radius in pixels
-# passes = 8     # number of blur passes (higher = blurrier, costlier)
+[blur]
+enabled = false         # set true to enable compositor backdrop blur
+radius = 10             # blur radius in pixels
+passes = 8              # number of blur passes (higher = blurrier, costlier)
+noise = 0.0             # stable screen-space noise, 0.0–1.0
+contrast = 1.0          # backdrop contrast, 0.0–2.0; 1.0 is neutral
+brightness = 1.0        # backdrop brightness, 0.0–2.0; 1.0 is neutral
+vibrancy = 0.0          # saturation boost, 0.0–1.0
+vibrancy_darkness = 0.0 # vibrancy applied to dark colors, 0.0–1.0
 
 # Default window-content opacity (requires Aqueous with opacity support).
 # Per-window overrides live in rules.toml as `opacity = 0.85`.
 [opacity]
-enabled = true          # set true to apply opacity to window content
+enabled = false         # set true to apply opacity to window content
 value = 0.85            # stable opacity when focus_sensitive = false
 focus_sensitive = false # true = use focused/unfocused below per window focus
 focused = 1.0           # focused-window opacity when focus_sensitive = true
@@ -180,7 +179,7 @@ unfocused = 0.9         # unfocused-window opacity when focus_sensitive = true
 # larger positive values settle more quickly. Animations can also be compiled
 # out entirely with -Danimations=false.
 [workspace_transition]
-enabled = true
+enabled = false
 rate = 0.0
 
 
@@ -189,9 +188,13 @@ rate = 0.0
 # This is where you set actions that are attached to a keybind
 # -----------------------------------------------------------------------------
 [actions]
+# toggle_start_menu = "aqueous-shell-action launcher"
 toggle_start_menu = "noctalia msg panel-toggle launcher"
-spawn_terminal = "ghostty"
-screenshot = "grim -g \"$(slurp)\" - | wl-copy"
+spawn_terminal = "wezterm-gui"
+# screenshot = "aqueous-shell-action-git screenshot"
+screenshot = "noctalia msg screenshot-fullscreen --save-to-file DP-1"
+# screenshot_region = "noctalia msg screenshot-region --copy-to-clipboard"
+# screenshot_all = "noctalia msg screenshot-fullscreen --save-to-file all"
 
 # -----------------------------------------------------------------------------
 # Keybindings.
@@ -212,53 +215,60 @@ screenshot = "grim -g \"$(slurp)\" - | wl-copy"
 # -----------------------------------------------------------------------------
 [keybinds]
 # --- Window / session ---
-toggle_start_menu = "Super+Space" # default
-spawn_terminal = "Super+Return"   # default
-screenshot = "Print"              # default; select a region and copy it
-close_focused = "Super+Q"         # default
-cycle_focus = "Super+Tab"         # default
-lock_screen = "Super+Ctrl+L"      # default; runs [actions].lock_screen
+toggle_start_menu = "Alt+Space" # default
+spawn_terminal = "Alt+Return"   # default
+screenshot = "Print"            # default; select a region and copy it
+# screenshot_region = "Alt+Shift+S"
+# screenshot_all = "Alt+Print"
+close_focused = "Alt+Q"    # default
+toggle_overview = "Alt+W"  # default; active-workspace window overview
+cycle_focus = "Alt+Tab"    # default
+lock_screen = "Alt+Ctrl+L" # default; runs [actions].lock_screen
 
 # --- Directional focus (scrolling: left/right columns, up/down column members) ---
-focus_left = "Super+H"  # default
-focus_right = "Super+L" # default
-focus_up = "Super+K"    # default
-focus_down = "Super+J"  # default
+focus_left = "Alt+H"  # default
+focus_right = "Alt+L" # default
+focus_up = "Alt+K"    # default
+focus_down = "Alt+J"  # default
 
 # --- Scrolling-layout viewport, stacking, and column movement ---
-scroll_viewport_left = "Super+Comma"          # legacy alias
-scroll_viewport_right = "Super+Period"        # legacy alias
-scroll_viewport_left_arrow = "Super+Left"     # default
-scroll_viewport_right_arrow = "Super+Right"   # default
-move_column_left = "Super+Shift+H"            # default
-move_column_right = "Super+Shift+L"           # default
-toggle_scrolling_full_width = "Super+Shift+Z" # expand only the focused column; press again to restore
-consume_window_into_column = "Super+Ctrl+J"   # pull the first window from the right into this column
-expel_window_from_column = "Super+Ctrl+K"     # move the focused stacked window into a new column
+scroll_viewport_left = "Alt+Comma"          # legacy alias
+scroll_viewport_right = "Alt+Period"        # legacy alias
+scroll_viewport_left_arrow = "Alt+Left"     # default
+scroll_viewport_right_arrow = "Alt+Right"   # default
+scroll_viewport_up = "Alt+Up"               # scroll the focused column without changing focus
+scroll_viewport_down = "Alt+Down"           # scroll the focused column without changing focus
+move_column_left = "Alt+Shift+H"            # default
+move_column_right = "Alt+Shift+L"           # default
+toggle_scrolling_full_width = "Alt+Shift+Z" # expand only the focused column; press again to restore
+consume_window_into_column = "Alt+Ctrl+J"   # pull the first window from the right into this column
+expel_window_from_column = "Alt+Ctrl+K"     # move the focused stacked window into a new column
 
 # --- Opt-in actions (no default chord) ---
-reload_config = "Super+R" # immediately reload all TOML snapshots
-# reload_rules        = "Super+Shift+R"    # reload only rules.toml
+reload_config = "Alt+R" # immediately reload all TOML snapshots
+# reload_rules        = "Alt+Shift+R"    # reload only rules.toml
 
 
 # Per-engine semantics:
-#   tile/grid/dwindle → swap with neighbour at (row±1, col)/(row, col±1)
-#   scrolling         → swap columns (L/R) or intra-column reorder (U/D)
+#   tile/grid/dwindle/reverse-dwindle → swap with neighbour at (row±1, col)/(row, col±1)
+#   scrolling         → join the adjacent column (L/R) or reorder within the column (U/D)
 #   monocle           → reorder in z-stack
-#   game-mode         → reorder within the non-anchor band (anchor immovable;
-#                       use rules.toml to change which window is the anchor)
+#   game-mode         → delegate to the active remainder engine; a scrolling
+#                       remainder joins columns like scrolling (anchor immovable)
+#   composable        → delegate to the focused window's configured child;
+#                       cross-region drops exchange region membership
 #   float             → no-op (use rules.toml / future nudge_floating_*)
-move_window_left = "Super+Shift+Left"   # default
-move_window_right = "Super+Shift+Right" # default
-move_window_up = "Super+Shift+Up"       # default
-move_window_down = "Super+Shift+Down"   # default
+move_window_left = "Alt+Shift+Left"   # default
+move_window_right = "Alt+Shift+Right" # default
+move_window_up = "Alt+Shift+Up"       # default
+move_window_down = "Alt+Shift+Down"   # default
 
 
 # Layout-switch sugar: resolves through [layout.slots] above.
-set_layout_primary = "Super+T"    # → tile
-set_layout_secondary = "Super+F"  # → scrolling
-set_layout_tertiary = "Super+M"   # → monocle
-set_layout_quaternary = "Super+G" # → grid
+set_layout_primary = "Alt+T"    # → tile
+set_layout_secondary = "Alt+F"  # → scrolling
+set_layout_tertiary = "Alt+X"   # → monocle
+set_layout_quaternary = "Alt+G" # → grid
 
 # --- Workspaces (ext-workspace-v1) ---
 # Workspaces are exclusive: a window lives on exactly one workspace and exactly
@@ -266,64 +276,64 @@ set_layout_quaternary = "Super+G" # → grid
 # per-output ordered workspace list.
 #
 # Focus / switch the active workspace.
-focus_workspace_1 = "Super+1"
-focus_workspace_2 = "Super+2"
-focus_workspace_3 = "Super+3"
-focus_workspace_4 = "Super+4"
-focus_workspace_5 = "Super+5"
-focus_workspace_6 = "Super+6"
-focus_workspace_7 = "Super+7"
-focus_workspace_8 = "Super+8"
-focus_workspace_9 = "Super+9"
+focus_workspace_1 = "Alt+1"
+focus_workspace_2 = "Alt+2"
+focus_workspace_3 = "Alt+3"
+focus_workspace_4 = "Alt+4"
+focus_workspace_5 = "Alt+5"
+focus_workspace_6 = "Alt+6"
+focus_workspace_7 = "Alt+7"
+focus_workspace_8 = "Alt+8"
+focus_workspace_9 = "Alt+9"
 
 # Send the focused window to a workspace.
-move_to_workspace_1 = "Super+Shift+1"
-move_to_workspace_2 = "Super+Shift+2"
-move_to_workspace_3 = "Super+Shift+3"
-move_to_workspace_4 = "Super+Shift+4"
-move_to_workspace_5 = "Super+Shift+5"
-move_to_workspace_6 = "Super+Shift+6"
-move_to_workspace_7 = "Super+Shift+7"
-move_to_workspace_8 = "Super+Shift+8"
-move_to_workspace_9 = "Super+Shift+9"
+move_to_workspace_1 = "Alt+Shift+1"
+move_to_workspace_2 = "Alt+Shift+2"
+move_to_workspace_3 = "Alt+Shift+3"
+move_to_workspace_4 = "Alt+Shift+4"
+move_to_workspace_5 = "Alt+Shift+5"
+move_to_workspace_6 = "Alt+Shift+6"
+move_to_workspace_7 = "Alt+Shift+7"
+move_to_workspace_8 = "Alt+Shift+8"
+move_to_workspace_9 = "Alt+Shift+9"
 
 # Directional switching / moving + back-and-forth.
-focus_workspace_up = "Super+Bracketleft"            # previous workspace in the list
-focus_workspace_down = "Super+Bracketright"         # next workspace in the list
-focus_previous_workspace = "Super+BackSpace"        # back-and-forth
-move_to_workspace_up = "Super+Shift+Bracketleft"
-move_to_workspace_down = "Super+Shift+Bracketright"
+focus_workspace_up = "Alt+Bracketleft"            # previous workspace in the list
+focus_workspace_down = "Alt+Bracketright"         # next workspace in the list
+focus_previous_workspace = "Alt+BackSpace"        # back-and-forth
+move_to_workspace_up = "Alt+Shift+Bracketleft"
+move_to_workspace_down = "Alt+Shift+Bracketright"
 
 # Per-output focus / move (relative to the focused output, no wrap).
-focus_output_left = "Super+Ctrl+Comma"
-focus_output_right = "Super+Ctrl+Period"
-move_to_output_left = "Super+Shift+Comma"
-move_to_output_right = "Super+Shift+Period"
+focus_output_left = "Alt+Ctrl+Comma"
+focus_output_right = "Alt+Ctrl+Period"
+move_to_output_left = "Alt+Shift+Comma"
+move_to_output_right = "Alt+Shift+Period"
 # The following chords are FREE in the exclusive workspace model. Bind them to
 # anything you like, e.g. under [keybinds.custom]:
-#   Super+0, Super+Shift+0
-#   Super+Ctrl+1..9
-#   Super+Shift+Ctrl+1..9
+#   Alt+0, Alt+Shift+0
+#   Alt+Ctrl+1..9
+#   Alt+Shift+Ctrl+1..9
 
 # --- Window state ops (Phase B1e) ---
 # Fullscreen / Maximize / Floating / Minimize. Each toggle remembers the prior
 # state so a second press round-trips. Only ONE
 # fullscreen window per output is allowed (toggling another auto-restores
 # the prior). Minimized windows are excluded from layout + focus cycle.
-toggle_fullscreen = "Super+Shift+F"   # default
-toggle_maximize = "Super+Shift+M"     # default
-toggle_floating = "Super+Shift+Space" # default
-toggle_minimize = "Super+N"           # default — hide from layout
-unminimize_last = "Super+Shift+N"     # default — restore most-recent minimized
+toggle_fullscreen = "Alt+Shift+F"   # default
+toggle_maximize = "Alt+Shift+M"     # default
+toggle_floating = "Alt+Shift+Space" # default
+toggle_minimize = "Alt+N"           # default — hide from layout
+unminimize_last = "Alt+Shift+N"     # default — restore most-recent minimized
 
 # --- Pointer ---
 # Hold-to-untrap: while this chord is held down any active pointer constraint
 # (mouse "trap" from games etc.) is released; on release the trap re-engages.
-untrap_pointer = "Super+grave" # default; reserved for pointer untrap
+untrap_pointer = "Alt+grave" # default; reserved for pointer untrap
 
 # Examples of the array form and explicit unbind:
-#   cycle_focus = ["Super+Tab", "Alt+Tab"]
-#   close_focused = []                      # disables Super+Q entirely
+#   cycle_focus = ["Alt+Tab", "Alt+Tab"]
+#   close_focused = []                      # disables Alt+Q entirely
 
 
 # -----------------------------------------------------------------------------
@@ -334,14 +344,20 @@ untrap_pointer = "Super+grave" # default; reserved for pointer untrap
 # Action verbs:
 #   spawn:<command>         — run through /bin/sh -c as a detached child
 #   set_layout:<id-or-slot> — switch layout; IDs are tile, monocle, grid, rows,
-#                             dwindle, scrolling, float/floating, game-mode;
+#                             dwindle, reverse-dwindle, scrolling, float/floating, game-mode,
+#                             composable;
 #                             slots are primary..quaternary
 #   builtin:<action_name>   — invoke any canonical [keybinds] action name
+#   builtin:focus_composable:<a-d>   — focus the last-focused member of a region
+#   builtin:move_to_composable:<a-d> — move the focused tiled window to a region
+#                                      (1-4 are aliases for a-d)
 # -----------------------------------------------------------------------------
 [keybinds.custom]
-"Super+E" = "spawn:nemo"
-"Super+Shift+S" = "builtin:screenshot"
-"Super+B" = "spawn:zen-browser"
+"Alt+E" = "spawn:luciole"
+"Alt+Shift+E" = "spawn:noctalia msg panel-toggle session"
+"Alt+Shift+S" = "spawn:noctalia msg screenshot-region --copy-to-clipboard"
+"Alt+Print" = "spawn:noctalia msg screenshot-fullscreen --save-to-file all"
+"Alt+B" = "spawn:zen-browser"
 "XF86AudioRaiseVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
 "XF86AudioLowerVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
 "XF86AudioMute" = "spawn:wpctl set-mute   @DEFAULT_AUDIO_SINK@ toggle"
@@ -353,17 +369,21 @@ untrap_pointer = "Super+grave" # default; reserved for pointer untrap
 "XF86AudioPrev" = "spawn:playerctl previous"
 
 # Direct layout switches (bypassing slots).
-# NOTE: Super+1..9 are reserved by the workspace bindings above (focus_workspace_1..9).
+# NOTE: Alt+1..9 are reserved by the workspace bindings above (focus_workspace_1..9).
 # Use the [layout.slots]-based set_layout_primary/secondary/... built-ins
-# (Super+T/F/M/G) instead, or pick non-conflicting chords. Examples:
-# "Super+Alt+T"        = "set_layout:tile"
-# "Super+Alt+S"        = "set_layout:scrolling"
-# "Super+Alt+M"        = "set_layout:monocle"
-# "Super+Alt+G"        = "set_layout:grid"
-# "Super+Alt+F"        = "set_layout:float"
-# "Super+Alt+R"        = "set_layout:rows"
-# "Super+Alt+D"        = "set_layout:dwindle"
-# "Super+Alt+V"        = "set_layout:game-mode"
+# (Alt+T/F/M/G) instead, or pick non-conflicting chords. Examples:
+# "Alt+Alt+T"        = "set_layout:tile"
+# "Alt+Alt+S"        = "set_layout:scrolling"
+# "Alt+Alt+M"        = "set_layout:monocle"
+# "Alt+Alt+G"        = "set_layout:grid"
+# "Alt+Alt+F"        = "set_layout:float"
+# "Alt+Alt+R"        = "set_layout:rows"
+# "Alt+Alt+D"        = "set_layout:dwindle"
+# "Alt+Alt+Shift+D"  = "set_layout:reverse-dwindle"
+# "Alt+Alt+V"        = "set_layout:game-mode"
+# "Alt+Alt+C"        = "set_layout:composable"
+# "Alt+Alt+1"        = "builtin:focus_composable:a"
+# "Alt+Alt+Shift+1"  = "builtin:move_to_composable:a"
 
 # Re-route a built-in onto an extra chord:
 "Alt+F4" = "builtin:close_focused"
@@ -403,3 +423,34 @@ maximize_full_output = false
 [rules]
 # Optional. Absolute or ~-prefixed path. $AQUEOUS_RULES still has precedence.
 path = "~/.config/aqueous/rules.toml"
+
+[render]
+overlay_planes = false
+color_pipeline = "on"
+# color_pipeline = "auto"
+
+[[exec]]
+name = "noctalia"
+command = "noctalia --daemon"
+when = "startup"              # startup | reload | always
+once = true
+restart = false
+
+[[exec]]
+name = "xrandr"
+command = "xrandr --output DP-1 --primary"
+when = "startup"                           # startup | reload | always
+once = true
+restart = false
+
+[[exec]]
+name = "kwallet"
+command = "/usr/lib/pam_kwallet_init"
+when = "startup"
+once = true
+restart = false
+
+[[application]]
+name = "dolphin"
+command = "/usr/bin/dolphin"
+env = { XDG_CURRENT_DESKTOP = "KDE" }

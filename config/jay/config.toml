@@ -15,13 +15,14 @@ on-graphics-initialized = [
   # { type = "exec", exec = "wl-tray-bridge" },
   { type = "exec", exec = "wayland-pipewire-idle-inhibit" },
   { type = "exec", exec = ["xrandr", "--output", "DP-1", "--primary"] },
-  { type = "exec", exec = ["vicinae", "server"] },
+  # { type = "exec", exec = ["vicinae", "server"] },
   { type = "exec", exec = ["solaar", "-w", "hide"] },
   { type = "exec", exec = ["discord"] },
   { type = "exec", exec = ["signal-desktop", "--password-store=kwallet6"] },
   { type = "exec", exec = ["steam"] },
   { type = "exec", exec = ["firefox"] },
   { type = "exec", exec = ["noctalia", "--daemon"] },
+  { type = "exec", exec = ["fluxer-canary"] },
 ]
 
 show-bar = false
@@ -58,6 +59,7 @@ VKD3D_CONFIG = "descriptor_heap"
 
 ENABLE_LAYER_MESA_ANTI_LAG = "1"
 # RADV_EXPERIMENTAL = "heap"
+WAYLANDDRV_PRIMARY_MONITOR = "DP-1"
 
 [theme]
 container-borders = "full-smart"
@@ -79,8 +81,10 @@ match.connector = "DP-1"
 x = 1920
 y = 0
 mode = { width = 2560, height = 1440, refresh-rate = 359.979 }
-vrr = { mode = "variant1", cursor-hz = 90 }
-tearing.mode = "variant1"
+vrr = { mode = "variant3", cursor-hz = 90 }
+tearing.mode = "variant3"
+use-native-gamut = false
+# blend-space = "linear"
 
 [[outputs]]
 name = "left"
@@ -88,6 +92,7 @@ match.connector = "HDMI-A-1"
 x = 0
 y = 0
 mode = { width = 1920, height = 1080, refresh-rate = 100.0 }
+# vrr = { mode = "variant1", cursor-hz = 60 }
 
 [[windows]]
 match.app-id = "discord"
@@ -96,6 +101,11 @@ action = { type = "move-to-workspace", name = "5" }
 
 [[windows]]
 match.app-id = "signal"
+match.just-mapped = true
+action = { type = "move-to-workspace", name = "5" }
+
+[[windows]]
+match.app-id = "app.fluxer.FluxerDesktopCanary"
 match.just-mapped = true
 action = { type = "move-to-workspace", name = "5" }
 
@@ -165,16 +175,22 @@ alt-c = "open-control-center"
 alt-shift-c = "close"
 alt-shift-f = "toggle-floating"
 logo-Return = { type = "exec", exec = "wezterm-gui" }
-alt-space = { type = "exec", exec = { prog = "vicinae", args = [
-  "toggle",
-], privileged = true } }
+alt-space = { type = "exec", exec = [
+  "noctalia",
+  "msg",
+  "panel-toggle",
+  "launcher",
+] }
 alt-shift-x = "quit"
 alt-shift-r = "reload-config-toml"
 logo-e = { type = "exec", exec = { prog = "dolphin", env = { XDG_CURRENT_DESKTOP = "KDE" } } }
 
-alt-shift-s = { type = "exec", exec = { shell = "grim -g \"$(slurp)\" - | wl-copy --type image/png" } }
-Print = { type = "exec", exec = { shell = "grim -o DP-1 \"$(xdg-user-dir PICTURES)/$(date +'%s_grim.png')\"" } }
-alt-Print = { type = "exec", exec = { shell = "grim \"$(xdg-user-dir PICTURES)/$(date +'%s_grim.png')\"" } }
+# alt-shift-s = { type = "exec", exec = { shell = "grim -g \"$(slurp)\" - | wl-copy --type image/png" } }
+# Print = { type = "exec", exec = { shell = "grim -o DP-1 \"$(xdg-user-dir PICTURES)/$(date +'%s_grim.png')\"" } }
+# alt-Print = { type = "exec", exec = { shell = "grim \"$(xdg-user-dir PICTURES)/$(date +'%s_grim.png')\"" } }
+alt-shift-s = { type = "exec", exec = { shell = "noctalia msg screenshot-region --copy-to-clipboard" } }
+Print = { type = "exec", exec = { shell = "noctalia msg screenshot-fullscreen --save-to-file DP-1" } }
+alt-Print = { type = "exec", exec = { shell = "noctalia msg screenshot-fullscreen --save-to-file all" } }
 
 logo-l = { type = "exec", exec = { shell = "noctalia msg session lock" } }
 

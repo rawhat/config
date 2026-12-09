@@ -16,23 +16,23 @@ autostart = [
   "noctalia --daemon",
   "/usr/lib/pam_kwallet_init",
   "xrandr --output DP-1 --primary",
-  "vicinae server",
-  "solaar -w hide",
+  # "vicinae server",
+  # "solaar -w hide",
   "discord",
-  "signal-desktop --password-store=kwallet6",
+  "sleep 5 && signal-desktop --password-store=kwallet6",
   "steam",
-  "firefox",
+  # "firefox",
 ]
 mod_key = "Alt" # Mod in keybinds; defaults to Super (Alt when nested)
 xwayland = true # requires restart to change
 show_cheatsheet = false # show keybinds overlay on startup
 focus_on_activate = false # unsolicited requests cannot add focus; trusted launches may still focus
-honor_restored_maximize = false # let apps restore their saved maximized state
+honor_restored_maximize = true # let apps restore their saved maximized state
 
 [environment]
 XDG_MENU_PREFIX = "arch-"
-VKD3D_CONFIG = "descriptor_heap"
-ENABLE_LAYER_MESA_ANTI_LAG = "1"
+# VKD3D_CONFIG = "descriptor_heap"
+# ENABLE_LAYER_MESA_ANTI_LAG = "1"
 
 # Applied only at session startup. Native sessions also publish these values to
 # newly started systemd session services and applications they launch. D-Bus
@@ -102,11 +102,11 @@ curve = "easeout"
 enabled = false
 duration_ms = 250
 curve = "easeout"
-dim = 0.5          # 0.0-1.0
+dim = 0.5         # 0.0-1.0
 blur = false
-scale = 0.0        # 0 preserves the window geometry
-maximize = false
-fullscreen = false
+# scale = 0.0        # 0 preserves the window geometry
+# maximize = false
+# fullscreen = false
 
 [animation.border]
 enabled = false
@@ -150,12 +150,12 @@ brightness = 0.9 # 0.0-2.0
 contrast = 0.9   # 0.0-2.0
 saturation = 1.1 # 0.0-2.0
 
-[appearance.shadow]
-enabled = false
-softness = 10       # 0-200, 0 = hard edge
-offset_x = 2        # -200 to 200
-offset_y = 2
-color = "#0000007F"
+# [appearance.shadow]
+# enabled = false
+# softness = 10       # 0-200, 0 = hard edge
+# offset_x = 2        # -200 to 200
+# offset_y = 2
+# color = "#0000007F"
 
 # Overview -------------------------------------------------------------------
 
@@ -189,7 +189,7 @@ action = "overview-toggle"
 [hot_corners.bottom_right]
 enabled = false
 delay_ms = 500
-action = "spawn:notify-send 'Bottom right'"
+action = "spawn notify-send 'Bottom right'"
 
 # Layout ---------------------------------------------------------------------
 
@@ -197,7 +197,7 @@ action = "spawn:notify-send 'Bottom right'"
 mode = "scrolling" # "scrolling", "dwindle", or "master"
 # Inspect every workspace's effective mode with `umbriel workspaces --json`.
 gap = 4 # 0-500
-width_presets = [
+extent_presets = [
   0.333,
   0.5,
   0.667,
@@ -214,11 +214,10 @@ bottom = 0
 [layout.scrolling]
 # Vertical workspaces stack horizontal lanes from top to bottom.
 # direction = "horizontal"
-default_width_fraction = 0.5  # remove to let clients choose their initial width
+default_extent_fraction = 0.5 # remove to let clients choose their initial width
 center_underfull_strip = true # center the strip whenever it is narrower than the viewport
-center_focused = false        # always center the focused column
-expand_single_column = true   # fill lone column to viewport width
-
+center_focused = "never"      # always center the focused column
+scroll_step = 60              # 1-1000
 
 [layout.dwindle]
 # Keep each split direction fixed after it is created.
@@ -254,66 +253,73 @@ new_on_top = true             # place new windows at the top of the stack
 # enabled = true                # false removes it; re-enabling restores windows, layout, active workspace, and taskbar entries
 # Dynamic workspaces are the default; use a count or name list for static workspaces.
 # workspaces = 5
-[output."DP-1"]
+[output.DP-1]
 mode = "2560x1440@359.979"
 position = [1920, -150]
 scale = 1
-# vrr = "fullscreen"
+vrr = "fullscreen"
 tearing = true
 direct_scanout = true
-hdr = "auto"
-workspaces = ["1", "2", "3", "7", "8", "9", "10"]
+hdr = "on"
+color_profile = "edid"
+sdr_transfer = "srgb"
+sdr_white = 160                                     # SDR reference white in cd/m2 while HDR is active
+workspaces = ["1", "2", "3", "7", "8", "9", "game"]
 
-[output."HDMI-A-1"]
+[output.HDMI-A-1]
 mode = "1920x1080@100"
 position = [0, 0]
-scale = 1
+scale = 1.0
+color_profile = "edid"
 workspaces = ["4", "5", "6"]
 
 [[workspace]]
-output = "DP-1"
+home_output = "DP-1"
 name = "1"
 
 [[workspace]]
-output = "DP-1"
+home_output = "DP-1"
 name = "2"
+layout.mode = "dwindle"
 
 [[workspace]]
-output = "DP-1"
+home_output = "DP-1"
 name = "3"
 
 [[workspace]]
-output = "DP-1"
+home_output = "DP-1"
 name = "7"
+layout.mode = "stacking"
 
 [[workspace]]
-output = "DP-1"
+home_output = "DP-1"
 name = "8"
 
 [[workspace]]
-output = "DP-1"
+home_output = "DP-1"
 name = "9"
 
 [[workspace]]
-output = "DP-1"
-name = "10"
+home_output = "DP-1"
+name = "game"
 
 [[workspace]]
-output = "HDMI-A-1"
+home_output = "HDMI-A-1"
 name = "4"
 
 [[workspace]]
-output = "HDMI-A-1"
+home_output = "HDMI-A-1"
 name = "5"
 
 [[workspace]]
-output = "HDMI-A-1"
+home_output = "HDMI-A-1"
 name = "6"
 
 # Input ----------------------------------------------------------------------
 
 [input]
 middle_click_paste = true # primary-selection clipboard, applies on reload
+# window_snapping = true
 
 [input.keyboard]
 # ASCII keybind fallback uses only layouts listed for this keyboard; a single
@@ -339,7 +345,7 @@ tap = true # enabled by default; false disables tap-to-click
 # natural_scroll = false
 accel_profile = "flat" # omitted preserves the device's libinput default
 sensitivity = 0.0      # pointer speed, -1.0 to 1.0
-scroll_wheel_step = 60 # 1-1000
+# scroll_wheel_step = 60 # 1-1000
 # Override only the listed settings for an exact, case-sensitive device name.
 # Applies per device kind: layout, variant, options, repeat_rate, and
 # repeat_delay to keyboards; tap and disable_while_typing to touchpads;
@@ -374,7 +380,7 @@ hide_when_typing = false # hide after typing unless a pointer button is held
 hide_timeout_ms = 0      # 0-3600000, 0 disables hiding
 
 [input.focus]
-follows_mouse = false
+follows_mouse = "sloppy"
 # Refuse hover focus when revealing the window would scroll further than this,
 # measured in viewport widths (1.0 = one full screen). Omit for no limit.
 # follows_mouse_max_scroll = 0.5
@@ -384,26 +390,27 @@ follows_mouse = false
 [keybinds]
 # Runtime switchers can use `window-focus-warp:<id>` to move both focus and the
 # cursor. Window ids come from `umbriel windows`, so they are not static binds.
-"Mod+Return" = "spawn:wezterm-gui"
+"Mod+Return" = "spawn wezterm-gui"
 "Mod+T" = "window-toggle-floating"
 "Mod+Shift+T" = "window-focus-switch-floating"
 "Mod+P" = "window-toggle-pinned"
 "Mod+M" = "window-toggle-maximize-to-edges"
 "Mod+Shift+Q" = "window-close"
 "Mod+Shift+Space" = "window-move-to-scratchpad"
-"Mod+Space" = "scratchpad-toggle"
+# "Mod+S" = "scratchpad-toggle"
 "Mod+Ctrl+Space" = "window-restore-from-scratchpad"
-"Mod+Tab" = "scratchpad-focus-next"
-"Mod+shift+E" = "spawn:noctalia msg panel-toggle session"
+# "Mod+Tab" = "scratchpad-focus-next"
+"Mod+Tab" = "spawn noctalia msg window-switcher"
+"Mod+shift+E" = "spawn noctalia msg panel-toggle session"
 # Scratchpads return to their original output and position after temporary output loss.
 # Add `:DP-1` to any scratchpad action to target that output from anywhere.
-# "Mod+0" = "scratchpad-toggle:DP-1"
+# "Mod+S" = "scratchpad-toggle:DP-1"
 # "Mod+Shift+0" = "window-move-to-scratchpad:DP-1"
 # "Mod+Ctrl+0" = "window-restore-from-scratchpad:DP-1"
 # "Mod+Alt+0" = "scratchpad-focus-next:DP-1"
-"Mod" = "spawn:vicinae toggle"
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
 "Mod+O" = "overview-toggle"
-"Mod+E" = "spawn:/home/alex/bin/launch-dolphin.sh"
+"Mod+E" = "spawn luciole"
 # "Mod+Space" is taken above; pick a free chord for layout switching.
 # "Mod+Shift+K" = "keyboard-layout-next"
 # Drag a scrolling workspace directly along its configured axis.
@@ -429,8 +436,8 @@ follows_mouse = false
 "Mod+H" = "window-focus-previous"
 "Mod+Shift+L" = "window-swap-next"
 "Mod+Shift+H" = "window-swap-previous"
-# "Mod+Shift+Equal" = "layout-master-count-increase"
-# "Mod+Shift+Minus" = "layout-master-count-decrease"
+"Mod+Shift+Equal" = "window-cycle-primary-extent"
+"Mod+Shift+Minus" = "window-cycle-primary-extent-back"
 # "Mod+Ctrl+1" = "column-move-to-workspace:1"
 # "Mod+Ctrl+Comma" = "workspace-move-up"
 # "Mod+Ctrl+Period" = "workspace-move-down"
@@ -448,41 +455,44 @@ follows_mouse = false
 # "Mod+C" = "column-center"
 # "Mod+Shift+C" = "window-center"
 # "Mod+Shift+T" = "workspace-set-layout:toggle"
-"Mod+1" = "workspace-switch:1"
-"Mod+2" = "workspace-switch:2"
-"Mod+3" = "workspace-switch:3"
-"Mod+4" = "workspace-switch:4"
-"Mod+5" = "workspace-switch:5"
-"Mod+6" = "workspace-switch:6"
-"Mod+7" = "workspace-switch:7"
-"Mod+8" = "workspace-switch:8"
-"Mod+9" = "workspace-switch:9"
-"Mod+0" = "workspace-switch:10"
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+0" = "workspace-switch game"
 
-"Mod+Shift+1" = "window-move-to-workspace:1"
-"Mod+Shift+2" = "window-move-to-workspace:2"
-"Mod+Shift+3" = "window-move-to-workspace:3"
-"Mod+Shift+4" = "window-move-to-workspace:4"
-"Mod+Shift+5" = "window-move-to-workspace:5"
-"Mod+Shift+6" = "window-move-to-workspace:6"
-"Mod+Shift+7" = "window-move-to-workspace:7"
-"Mod+Shift+8" = "window-move-to-workspace:8"
-"Mod+Shift+9" = "window-move-to-workspace:9"
-"Mod+Shift+0" = "window-move-to-workspace:10"
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
+"Mod+Shift+0" = "window-move-to-workspace game"
 
 # Media and volume (see docs/user/keybinds.md#example-media-and-brightness-keys)
-"XF86AudioRaiseVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
-"XF86AudioLowerVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-"Mod+XF86AudioMute" = "spawn:wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+"XF86AudioRaiseVolume" = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
+"XF86AudioLowerVolume" = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+"Mod+XF86AudioMute" = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
 # "XF86AudioPlay"       = "spawn:playerctl play-pause"
 # "XF86AudioNext"       = "spawn:playerctl next"
 # "XF86AudioPrev"       = "spawn:playerctl prev"
 # Controls intended to remain usable while the session is locked use the table form.
 # "XF86MonBrightnessDown" = { action = "spawn:noctalia msg brightness-down 10", allow_when_locked = true }
 
-"Mod+Shift+S" = "spawn:grim -g \"$(slurp)\" - | wl-copy --type image/png"
-"Print" = "spawn:grim -o DP-1 \"$(xdg-user-dir PICTURES)/$(date +'%s_grim.png')\""
-"Mod+Print" = "spawn:grim \"$(xdg-user-dir PICTURES)/$(date +'%s_grim.png')\""
+# "Mod+Shift+S" = "spawn:grim -g \"$(slurp)\" - | wl-copy --type image/png"
+# "Print" = "spawn:grim -o DP-1 \"$(xdg-user-dir PICTURES)/$(date +'%s_grim.png')\""
+# "Mod+Print" = "spawn:grim \"$(xdg-user-dir PICTURES)/$(date +'%s_grim.png')\""
+"Mod+Shift+S" = "spawn noctalia msg screenshot-region --copy-to-clipboard"
+"Print" = "spawn noctalia msg screenshot-fullscreen --save-to-file DP-1"
+"Mod+Print" = "spawn noctalia msg screenshot-fullscreen --save-to-file all"
 
 # Window rules (see docs/user/window-rules.md) ---------------------------
 
@@ -490,6 +500,10 @@ follows_mouse = false
 [[window_rule]]
 blur = false
 blur_optimized = true
+
+[[window_rule]]
+match.is_alone = true
+default_maximize_to_edges = true
 
 # Open an app maximized while keeping its parented dialogs at their natural size
 # [[window_rule]]
@@ -514,16 +528,17 @@ blur_optimized = true
 [[window_rule]]
 match.content_type = "game"
 vrr = "always"
+default_fullscreen = true
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
 default_floating = true
-default_size = [1020, 900]
+default_floating_size_px = { width = 1020, height = 900 }
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.UmbrielSharePicker$"
 default_floating = true
-default_size = [800, 600]
+default_floating_size_px = { width = 800, height = 600 }
 
 # Browsers do not expose a semantic PiP role or control global window position.
 [[window_rule]]
@@ -535,52 +550,77 @@ default_position = { x = 20, y = 20, anchor = "bottom_right" }
 [[window_rule]]
 match.app_id = "firefox"
 default_maximize_to_edges = true
+match.at_startup = false
+
+[[window_rule]]
+match.app_id = "firefox"
+match.at_startup = true
+default_workspace = "1"
+default_maximize_to_edges = false
+
+[[window_rule]]
+match.app_id = "org.wezfurlong.wezterm"
+match.at_startup = true
+default_workspace = "2"
 
 [[window_rule]]
 match.app_id = "discord"
 default_output = "HDMI-A-1"
-default_workspace = 2
+default_workspace = "5"
 default_maximize_to_edges = true
 
 [[window_rule]]
 match.app_id = "signal"
 default_output = "HDMI-A-1"
-default_workspace = 2
+default_workspace = "5"
+default_maximize_to_edges = true
+
+[[window_rule]]
+match.app_id = "app.fluxer.FluxerDesktopCanary"
+default_output = "HDMI-A-1"
+default_workspace = "5"
 default_maximize_to_edges = true
 
 [[window_rule]]
 match.title = "^Steam$"
 default_output = "DP-1"
-default_workspace = 3
+default_workspace = "3"
 default_maximize_to_edges = true
 
 [[window_rule]]
 match.title = "Friends List"
 default_floating = true
 default_maximize_to_edges = false
-default_size = [300, 1000]
+default_floating_size_px = { width = 300, height = 1000 }
 
 [[window_rule]]
 match.title = "Steam - Browser"
 default_floating = true
 default_maximize_to_edges = false
-default_size = [1800, 1200]
+default_floating_size_px = { width = 1800, height = 1200 }
 
-[[window_rule]]
-match.app_id = "org.wezfurlong.wezterm"
-default_maximize_to_edges = true
+# [[window_rule]]
+# match.app_id = "org.wezfurlong.wezterm"
+# default_maximize_to_edges = true
+# match.at_startup = false
 
 [[window_rule]]
 match.title = "^(Open File|Select|Choose a wallpaper|Open Folder|Save As|Library|Choose Where to Download|File Operation Progress|Rename|Copy Files|Move Files|Search Files)"
 default_floating = true
 
-# Games on workspace 4, fullscreen
 [[window_rule]]
-match.app_id = "^(steam.*|overwatch|overwatch\\.exe|WoW\\.exe)$"
-default_workspace = 7
+match.title = "Battle.net*"
+default_workspace = 8
 
 [[window_rule]]
-match.app_id = "^(steam_proton|steam_app.*|overwatch|overwatch\\.exe|WoW\\.exe)$"
+match.title = "World of Warcraft"
+default_workspace = "game"
+default_fullscreen = true
+background_render = true
+
+[[window_rule]]
+match.app_id = "^(steam_proton|steam_app.*|overwatch|overwatch\\.exe)$"
+default_workspace = "game"
 default_fullscreen = true
 
 # Steam notification toasts

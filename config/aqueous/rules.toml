@@ -1,0 +1,141 @@
+# [[window]]
+# app_id = "steam_app_*"
+# title = "*"
+# layout = "game-mode"
+# output = "DP-1"
+# workspace = 10
+# fullscreen = true
+# blur = false
+#
+# [[window]]
+# content_type = "game"
+# hdr_expand = true
+
+[[window]]
+title = "Battle.net*"
+workspace = 8
+# floating = true
+
+[[window]]
+content_type = "^(game|proton-game)$"
+blur = false
+opacity = 1.0
+layout = "game-mode"
+output = "DP-1"
+hdr_expand = true
+workspace = 9
+fullscreen = true
+# ignore_struts = true
+size = "2560x1440"
+scale = 1.0
+# overlay_plane = "direct"
+
+[[window]]
+# class = "^(steam_proton|steam_app.*|overwatch|overwatch\\.exe|WoW\\.exe)$"
+# class = "steam_app.*"
+# app_id = "(?i)^(steam_proton|steam_app.*|overwatch|overwatch\\.exe|wow\\.exe)$"
+# app_id = "steam_app_*"
+tag = "proton-game"
+# title = "^(Battle\\.net)$"
+# layout = ""
+blur = false
+opacity = 1.0
+layout = "game-mode"
+output = "DP-1"
+hdr_expand = true
+workspace = 9
+fullscreen = true
+# ignore_struts = true
+size = "2560x1440"
+scale = 1.0
+
+[[window]]
+app_id = "^dev.noctalia.Noctalia$"
+floating = true
+width = 1020
+height = 900
+
+[[window]]
+app_id = "firefox"
+workspace = 1
+output = "DP-1"
+scrolling_full_width = true
+matching = "startup"
+
+[[window]]
+app_id = "firefox"
+scrolling_full_width = true
+
+[[window]]
+app_id = "org.wezfurlong.wezterm"
+workspace = 2
+matching = "startup"
+
+[[window]]
+app_id = "discord"
+output = "HDMI-A-1"
+workspace = 5
+scrolling_full_width = true
+
+[[window]]
+app_id = "signal"
+output = "HDMI-A-1"
+workspace = 5
+scrolling_full_width = true
+
+[[window]]
+app_id = "app.fluxer.FluxerDesktopCanary"
+output = "HDMI-A-1"
+workspace = 5
+scrolling_full_width = true
+
+[[window]]
+title = "Steam"
+output = "DP-1"
+workspace = 3
+scrolling_full_width = true
+
+[[window]]
+title = "Friends List"
+floating = true
+width = 300
+height = 1000
+
+[[window]]
+title = "Steam - Browser"
+floating = true
+width = 1800
+height = 1200
+
+[[window]]
+title = "^(Open File|Select|Choose a wallpaper|Open Folder|Save As|Library|Choose Where to Download|File Operation Progress|Rename|Copy Files|Move Files|Search Files)"
+floating = true
+
+# [[window]]
+# title = "^notificationtoasts_.+_desktop"
+# window_type = 
+[[window]]
+scope = "override_redirect"
+class = "Steam*"
+window_type = "notification"
+opacity = 1.0
+focus = false
+output = "DP-1"
+x = 24
+y = 24
+
+[[window]]
+class = "steam"
+floating = true
+width = 1200
+height = 800
+
+[[window]]
+title = "*Launcher*"
+floating = true
+width = 1200
+height = 800
+
+[[window]]
+title = "Battle.net Login"
+floating = true

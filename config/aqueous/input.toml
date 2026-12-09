@@ -1,0 +1,15 @@
+[input]
+focus_follows_mouse = true
+mouse_follows_focus = true
+focus_new_windows = true
+
+pointer_acceleration = false
+
+focus_crosses_workspaces = false
+
+focus_at_boundary = "cycle"
+
+cursor_shake_grow = false
+
+[input.mouse]
+accel_profile = "flat"
