@@ -1,7 +1,7 @@
 [layout]
 default = "scrolling"
-border_width = 1
-gaps_outer = 1
+border_width = 0
+gaps_outer = 0
 gaps_inner = 1
 
 [layout.options.scrolling]

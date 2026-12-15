@@ -5,7 +5,7 @@ focus_new_windows = true
 
 pointer_acceleration = false
 
-focus_crosses_workspaces = false
+# focus_crosses_workspaces = false
 
 focus_at_boundary = "cycle"
 

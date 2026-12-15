@@ -609,7 +609,7 @@ match.title = "^(Open File|Select|Choose a wallpaper|Open Folder|Save As|Library
 default_floating = true
 
 [[window_rule]]
-match.title = "Battle.net*"
+match.title = "Battle.net"
 default_workspace = 8
 
 [[window_rule]]

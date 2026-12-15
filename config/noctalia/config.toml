@@ -107,16 +107,23 @@ down = ["down", "ctrl+n"]
 [wallpaper]
 directory = ""
 per_monitor_directories = true
+fill_mode = "crop"
 
 [wallpaper.monitor.DP-1]
 enabled = true
-directory = "~/Downloads/AI Dystopia Wallpapers/AI Dystopia Wallpapers/16-9/"
+# directory = "~/Downloads/AI Dystopia Wallpapers/AI Dystopia Wallpapers/16-9/"
+directory = "~/Pictures/wallpapers/"
 
 [wallpaper.monitor.HDMI-A-1]
 enabled = true
-directory = "~/Downloads/AI Dystopia Wallpapers/AI Dystopia Wallpapers/16-9/"
+# directory = "~/Downloads/AI Dystopia Wallpapers/AI Dystopia Wallpapers/16-9/"
+directory = "~/Pictures/wallpapers/"
 
 [wallpaper.automation]
 enabled = true
 interval_seconds = 1800
 order = "random"
+
+[notification]
+layer = "top"
+monitors = ["HDMI-A-1"]

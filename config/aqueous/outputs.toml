@@ -26,6 +26,8 @@ scale = 1.0
 transform = "normal"
 position = [0, 0]
 adaptive_sync = true
+vrr_cursor_hz = 90
+tearing = "requested"
 fullscreen_only_adaptive_sync = true
 hdr = true
 # HDR peak-luminance preset used for the HDR10 mastering metadata: 100, 400,
@@ -35,7 +37,7 @@ hdr = true
 hdr_level = 400
 # SDR diffuse white luminance on the HDR output, in cd/m² (80–1000, default
 # 200). Only applies while hdr = true.
-sdr_white_level = 140
+sdr_white_level = 150
 # Expand SDR highlights toward the HDR peak on this output (Auto HDR style),
 # while hdr = true. By default only fullscreen windows are expanded; override
 # per window with the hdr_expand rule in rules.toml.
