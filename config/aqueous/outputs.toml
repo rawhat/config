@@ -37,7 +37,7 @@ hdr = true
 hdr_level = 400
 # SDR diffuse white luminance on the HDR output, in cd/m² (80–1000, default
 # 200). Only applies while hdr = true.
-sdr_white_level = 150
+sdr_white_level = 140
 # Expand SDR highlights toward the HDR peak on this output (Auto HDR style),
 # while hdr = true. By default only fullscreen windows are expanded; override
 # per window with the hdr_expand rule in rules.toml.

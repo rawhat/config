@@ -66,8 +66,8 @@ timeout = 600.0
 
 [idle.behavior.screen-off]
 timeout = 660
-action = "screen_off" # turns monitors off, and back on when you return
-enabled = false       # explicitly disabled in the default config
+action = "screen_off"  # turns monitors off, and back on when you return
+enabled = false  # explicitly disabled in the default config
 
 [idle.behavior.lock-and-suspend]
 action = "suspend"
@@ -92,7 +92,7 @@ save_to_file = false
 copy_to_clipboard = false
 
 [theme.templates.user.luciole]
-input_path = "/usr/share/luciole/templates/colors.toml" # <prefix>/share/... for local builds
+input_path = "/usr/share/luciole/templates/colors.toml"  # <prefix>/share/... for local builds
 output_path = "$XDG_CONFIG_HOME/luciole/colors.toml"
 
 [system.monitor]
@@ -126,4 +126,4 @@ order = "random"
 
 [notification]
 layer = "top"
-monitors = ["HDMI-A-1"]
+# monitors = ["HDMI-A-1"]

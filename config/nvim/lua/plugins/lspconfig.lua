@@ -149,7 +149,7 @@ return {
 			---@type lspconfig.settings.tailwindcss
 			-- tailwindcss = {},
 			---@type lspconfig.settings.taplo
-			taplo = {},
+			tombi = {},
 			---@type lspconfig.settings.ts_ls
 			tsc = {
 				cmd_env = {

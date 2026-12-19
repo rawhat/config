@@ -97,6 +97,7 @@ corner_radius = 0
 #
 [layout]
 path = "~/.config/aqueous/layout.toml"
+
 # force_ssd = false
 #
 [input]
@@ -136,18 +137,18 @@ path = "~/.config/aqueous/input.toml"
 # an output+workspace block > a workspace-only block > [[output]] > [layout].default.
 # If multiple mappings could apply, the most specifically scoped workspace mapping wins.
 # -----------------------------------------------------------------------------
-#[[workspace]]
-#workspace = 1
-#layout    = "tile"
+# [[workspace]]
+# workspace = 1
+# layout    = "tile"
 #
-#[[workspace]]
-#output    = "DP-1"
-#workspace = 2
-#layout    = "monocle"
+# [[workspace]]
+# output    = "DP-1"
+# workspace = 2
+# layout    = "monocle"
 
 # Reserve additional fixed space after layer-shell exclusive zones are applied.
 [struts]
-top = 0    # Noctalia bar height; adjust to match your bar
+top = 0  # Noctalia bar height; adjust to match your bar
 bottom = 0
 left = 0
 right = 0
@@ -157,23 +158,23 @@ right = 0
 # window and layer-shell content with masks controlled by rules.toml.
 # -----------------------------------------------------------------------------
 [blur]
-enabled = false         # set true to enable compositor backdrop blur
-radius = 10             # blur radius in pixels
-passes = 8              # number of blur passes (higher = blurrier, costlier)
-noise = 0.0             # stable screen-space noise, 0.0–1.0
-contrast = 1.0          # backdrop contrast, 0.0–2.0; 1.0 is neutral
-brightness = 1.0        # backdrop brightness, 0.0–2.0; 1.0 is neutral
-vibrancy = 0.0          # saturation boost, 0.0–1.0
-vibrancy_darkness = 0.0 # vibrancy applied to dark colors, 0.0–1.0
+enabled = false  # set true to enable compositor backdrop blur
+radius = 10  # blur radius in pixels
+passes = 8  # number of blur passes (higher = blurrier, costlier)
+noise = 0.0  # stable screen-space noise, 0.0–1.0
+contrast = 1.0  # backdrop contrast, 0.0–2.0; 1.0 is neutral
+brightness = 1.0  # backdrop brightness, 0.0–2.0; 1.0 is neutral
+vibrancy = 0.0  # saturation boost, 0.0–1.0
+vibrancy_darkness = 0.0  # vibrancy applied to dark colors, 0.0–1.0
 
 # Default window-content opacity (requires Aqueous with opacity support).
 # Per-window overrides live in rules.toml as `opacity = 0.85`.
 [opacity]
-enabled = false         # set true to apply opacity to window content
-value = 0.85            # stable opacity when focus_sensitive = false
-focus_sensitive = false # true = use focused/unfocused below per window focus
-focused = 1.0           # focused-window opacity when focus_sensitive = true
-unfocused = 0.9         # unfocused-window opacity when focus_sensitive = true
+enabled = false  # set true to apply opacity to window content
+value = 0.85  # stable opacity when focus_sensitive = false
+focus_sensitive = false  # true = use focused/unfocused below per window focus
+focused = 1.0  # focused-window opacity when focus_sensitive = true
+unfocused = 0.9  # unfocused-window opacity when focus_sensitive = true
 
 # Workspace slide animation. `rate = 0` selects the compiled default rate;
 # larger positive values settle more quickly. Animations can also be compiled
@@ -181,7 +182,6 @@ unfocused = 0.9         # unfocused-window opacity when focus_sensitive = true
 [workspace_transition]
 enabled = false
 rate = 0.0
-
 
 # -----------------------------------------------------------------------------
 # Actions definitions.
@@ -215,39 +215,38 @@ screenshot = "noctalia msg screenshot-fullscreen --save-to-file DP-1"
 # -----------------------------------------------------------------------------
 [keybinds]
 # --- Window / session ---
-toggle_start_menu = "Alt+Space" # default
-spawn_terminal = "Alt+Return"   # default
-screenshot = "Print"            # default; select a region and copy it
+toggle_start_menu = "Alt+Space"  # default
+spawn_terminal = "Alt+Return"  # default
+screenshot = "Print"  # default; select a region and copy it
 # screenshot_region = "Alt+Shift+S"
 # screenshot_all = "Alt+Print"
-close_focused = "Alt+Q"    # default
+close_focused = "Alt+Q"  # default
 toggle_overview = "Alt+W"  # default; active-workspace window overview
-cycle_focus = "Alt+Tab"    # default
-lock_screen = "Alt+Ctrl+L" # default; runs [actions].lock_screen
+cycle_focus = "Alt+Tab"  # default
+lock_screen = "Alt+Ctrl+L"  # default; runs [actions].lock_screen
 
 # --- Directional focus (scrolling: left/right columns, up/down column members) ---
 focus_left = "Alt+H"  # default
-focus_right = "Alt+L" # default
-focus_up = "Alt+K"    # default
+focus_right = "Alt+L"  # default
+focus_up = "Alt+K"  # default
 focus_down = "Alt+J"  # default
 
 # --- Scrolling-layout viewport, stacking, and column movement ---
-scroll_viewport_left = "Alt+Comma"          # legacy alias
-scroll_viewport_right = "Alt+Period"        # legacy alias
-scroll_viewport_left_arrow = "Alt+Left"     # default
-scroll_viewport_right_arrow = "Alt+Right"   # default
-scroll_viewport_up = "Alt+Up"               # scroll the focused column without changing focus
-scroll_viewport_down = "Alt+Down"           # scroll the focused column without changing focus
-move_column_left = "Alt+Shift+H"            # default
-move_column_right = "Alt+Shift+L"           # default
-toggle_scrolling_full_width = "Alt+Shift+Z" # expand only the focused column; press again to restore
-consume_window_into_column = "Alt+Ctrl+J"   # pull the first window from the right into this column
-expel_window_from_column = "Alt+Ctrl+K"     # move the focused stacked window into a new column
+scroll_viewport_left = "Alt+Comma"  # legacy alias
+scroll_viewport_right = "Alt+Period"  # legacy alias
+scroll_viewport_left_arrow = "Alt+Left"  # default
+scroll_viewport_right_arrow = "Alt+Right"  # default
+scroll_viewport_up = "Alt+Up"  # scroll the focused column without changing focus
+scroll_viewport_down = "Alt+Down"  # scroll the focused column without changing focus
+move_column_left = "Alt+Shift+H"  # default
+move_column_right = "Alt+Shift+L"  # default
+toggle_scrolling_full_width = "Alt+Shift+Z"  # expand only the focused column; press again to restore
+consume_window_into_column = "Alt+Ctrl+J"  # pull the first window from the right into this column
+expel_window_from_column = "Alt+Ctrl+K"  # move the focused stacked window into a new column
 
 # --- Opt-in actions (no default chord) ---
-reload_config = "Alt+R" # immediately reload all TOML snapshots
+reload_config = "Alt+R"  # immediately reload all TOML snapshots
 # reload_rules        = "Alt+Shift+R"    # reload only rules.toml
-
 
 # Per-engine semantics:
 #   tile/grid/dwindle/reverse-dwindle → swap with neighbour at (row±1, col)/(row, col±1)
@@ -258,17 +257,16 @@ reload_config = "Alt+R" # immediately reload all TOML snapshots
 #   composable        → delegate to the focused window's configured child;
 #                       cross-region drops exchange region membership
 #   float             → no-op (use rules.toml / future nudge_floating_*)
-move_window_left = "Alt+Shift+Left"   # default
-move_window_right = "Alt+Shift+Right" # default
-move_window_up = "Alt+Shift+Up"       # default
-move_window_down = "Alt+Shift+Down"   # default
-
+move_window_left = "Alt+Shift+Left"  # default
+move_window_right = "Alt+Shift+Right"  # default
+move_window_up = "Alt+Shift+Up"  # default
+move_window_down = "Alt+Shift+Down"  # default
 
 # Layout-switch sugar: resolves through [layout.slots] above.
-set_layout_primary = "Alt+T"    # → tile
+set_layout_primary = "Alt+T"  # → tile
 set_layout_secondary = "Alt+F"  # → scrolling
-set_layout_tertiary = "Alt+X"   # → monocle
-set_layout_quaternary = "Alt+G" # → grid
+set_layout_tertiary = "Alt+X"  # → monocle
+set_layout_quaternary = "Alt+G"  # → grid
 
 # --- Workspaces (ext-workspace-v1) ---
 # Workspaces are exclusive: a window lives on exactly one workspace and exactly
@@ -298,9 +296,9 @@ move_to_workspace_8 = "Alt+Shift+8"
 move_to_workspace_9 = "Alt+Shift+9"
 
 # Directional switching / moving + back-and-forth.
-focus_workspace_up = "Alt+Bracketleft"            # previous workspace in the list
-focus_workspace_down = "Alt+Bracketright"         # next workspace in the list
-focus_previous_workspace = "Alt+BackSpace"        # back-and-forth
+focus_workspace_up = "Alt+Bracketleft"  # previous workspace in the list
+focus_workspace_down = "Alt+Bracketright"  # next workspace in the list
+focus_previous_workspace = "Alt+BackSpace"  # back-and-forth
 move_to_workspace_up = "Alt+Shift+Bracketleft"
 move_to_workspace_down = "Alt+Shift+Bracketright"
 
@@ -320,21 +318,20 @@ move_to_output_right = "Alt+Shift+Period"
 # state so a second press round-trips. Only ONE
 # fullscreen window per output is allowed (toggling another auto-restores
 # the prior). Minimized windows are excluded from layout + focus cycle.
-toggle_fullscreen = "Alt+Shift+F"   # default
-toggle_maximize = "Alt+Shift+M"     # default
-toggle_floating = "Alt+Shift+Space" # default
-toggle_minimize = "Alt+N"           # default — hide from layout
-unminimize_last = "Alt+Shift+N"     # default — restore most-recent minimized
+toggle_fullscreen = "Alt+Shift+F"  # default
+toggle_maximize = "Alt+Shift+M"  # default
+toggle_floating = "Alt+Shift+Space"  # default
+toggle_minimize = "Alt+N"  # default — hide from layout
+unminimize_last = "Alt+Shift+N"  # default — restore most-recent minimized
 
 # --- Pointer ---
 # Hold-to-untrap: while this chord is held down any active pointer constraint
 # (mouse "trap" from games etc.) is released; on release the trap re-engages.
-untrap_pointer = "Alt+grave" # default; reserved for pointer untrap
+untrap_pointer = "Alt+grave"  # default; reserved for pointer untrap
 
 # Examples of the array form and explicit unbind:
 #   cycle_focus = ["Alt+Tab", "Alt+Tab"]
 #   close_focused = []                      # disables Alt+Q entirely
-
 
 # -----------------------------------------------------------------------------
 # Free-form custom chords. Key = chord string, value = action verb.
@@ -425,21 +422,21 @@ maximize_full_output = false
 path = "~/.config/aqueous/rules.toml"
 
 [render]
-overlay_planes = false
+overlay_planes = true
 color_pipeline = "on"
 # color_pipeline = "auto"
 
 [[exec]]
 name = "noctalia"
 command = "noctalia --daemon"
-when = "startup"              # startup | reload | always
+when = "startup"  # startup | reload | always
 once = true
 restart = false
 
 [[exec]]
 name = "xrandr"
 command = "xrandr --output DP-1 --primary"
-when = "startup"                           # startup | reload | always
+when = "startup"  # startup | reload | always
 once = true
 restart = false
 
