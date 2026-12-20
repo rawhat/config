@@ -355,6 +355,7 @@ untrap_pointer = "Alt+grave"  # default; reserved for pointer untrap
 "Alt+Shift+E" = "spawn:noctalia msg panel-toggle session"
 # "Alt+Shift+S" = "spawn:noctalia msg screenshot-region --copy-to-clipboard"
 "Alt+Shift+S" = "spawn:grabit -c"
+"Ctrl+Alt+Shift+S" = "spawn:grabit"
 "Alt+Print" = "spawn:grabit --fullscreen=all"
 # "Alt+Print" = "spawn:noctalia msg screenshot-fullscreen --save-to-file all"
 # "Alt+B" = "spawn:zen-browser"
